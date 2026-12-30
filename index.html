@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מיקרוביולוגיה של פתוגנים · ספר הלימוד</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b5532f'/><path d='M8 8h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H8zM24 8h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <button id="menu" class="icon" type="button" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תוכן</span></button>
+  <p id="where" class="where" aria-live="off"></p>
+  <div class="switch" role="group" aria-label="איזה ספר מוצג">
+    <button type="button" data-book="a" aria-pressed="true">בלי פתרונות</button>
+    <button type="button" data-book="b" aria-pressed="false">עם פתרונות</button>
+  </div>
+  <a id="save" class="icon" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span>הורדה</span></a>
+</header>
+<div class="main">
+  <nav id="toc" aria-label="תוכן העניינים"><h1>מיקרוביולוגיה של פתוגנים</h1><ol id="list"></ol></nav>
+  <div id="shade"></div>
+  <main class="frames">
+    <div class="frame on" id="fa" tabindex="0" aria-label="ספר הלימוד"></div>
+    <div class="frame" id="fb" tabindex="-1" aria-label="ספר הפתרונות"></div>
+    <p id="note" role="status">טוענים את הספר…</p>
+  </main>
+</div>
+<noscript><p>כדי לקרוא כאן צריך JavaScript. אפשר גם להוריד: <a href="books/study.pdf">ספר הלימוד</a>, <a href="books/solutions.pdf">ספר הפתרונות</a>.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

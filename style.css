@@ -1,0 +1,56 @@
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA;font-weight:100 900;font-display:swap}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F;font-weight:100 900;font-display:swap}
+@font-face{font-family:Assistant;src:url(fonts/assistant-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010;font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#e9e4de;--panel:#fffdfa;--ink:#2b2622;--soft:#756b62;--line:#ddd4ca;--accent:#b5532f;--tint:#f6e9e2;--ring:#2f6d9a}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--panel:#282320;--ink:#f1ebe4;--soft:#b3a79c;--line:#403831;--accent:#e58a63;--tint:#3b2a22;--ring:#7fb8df}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 16px/1.5 Heebo,system-ui,sans-serif;height:100dvh;overflow:hidden}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:3}
+.icon{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:none;text-decoration:none;cursor:pointer;white-space:nowrap}
+.icon:hover{background:var(--tint)}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.where{flex:1;min-width:0;margin:0;color:var(--soft);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where b{color:var(--ink);font-weight:600}
+.switch{display:flex;padding:3px;border-radius:11px;background:var(--bg)}
+.switch button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--soft);white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.switch button[aria-pressed=true]{color:#221510}}
+.main{flex:1;min-height:0;display:flex;position:relative}
+#toc{width:330px;flex:none;overflow-y:auto;background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 14px 30px}
+body.closed #toc{display:none}
+#toc h1{font:700 19px/1.3 Assistant,Heebo,sans-serif;margin:0 8px 12px}
+#toc ol{list-style:none;margin:0;padding:0}
+#toc li{padding:9px 8px;border-radius:10px}
+#toc li.now{background:var(--tint)}
+#toc .t{display:flex;gap:9px;font-weight:500;line-height:1.4}
+#toc .n{color:var(--accent);font-weight:700;min-width:1.35em}
+#toc .p{display:flex;gap:6px;margin:5px 0 0;padding-inline-start:calc(1.35em + 9px)}
+#toc .p button{min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:15px}
+#toc .p button:hover{border-color:var(--accent)}
+#toc .p button[aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+#shade{display:none}
+.frames{flex:1;position:relative;min-width:0}
+.frame{position:absolute;inset:0;overflow-y:scroll;overflow-x:hidden;padding:14px 14px 40px;visibility:hidden;overflow-anchor:none;outline-offset:-3px}
+.frame.on{visibility:visible}
+.sheet{position:relative;width:min(100%,880px);margin:0 auto 14px;background:#fff;box-shadow:0 1px 5px #0003;aspect-ratio:595/842}
+.sheet canvas{display:block;width:100%;height:100%}
+.sheet a{position:absolute;border-radius:3px}
+.sheet a:hover{background:#b5532f1f}
+#note{position:absolute;inset:auto 0 45%;margin:0 auto;width:fit-content;max-width:90%;padding:10px 18px;border-radius:10px;background:var(--panel);text-align:center}
+#note[hidden]{display:none}
+@media (max-width:900px){
+  #toc{position:absolute;inset-block:0;inset-inline-start:0;width:min(340px,88vw);z-index:2;box-shadow:0 0 26px #0004}
+  body:not(.closed) #shade{display:block;position:absolute;inset:0;background:#0006;z-index:1}
+  .frame{padding:8px 6px 30px}
+  .sheet{margin-bottom:8px}
+}
+@media (max-width:640px){
+  .bar{flex-wrap:wrap;gap:4px 6px;padding:5px 8px 7px}
+  .where{font-size:14px}
+  .icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .switch{order:4;width:100%}
+  .switch button{flex:1}
+}
